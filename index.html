@@ -60,9 +60,6 @@ h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;margin:12px 0}.sub{color:va
     <h2 class="target">Thứ Sáu, 29/01/2027</h2>
     <div class="count" aria-live="polite">
       <div class="unit"><div class="num" id="days">—</div><small>Ngày</small></div>
-      <div class="unit"><div class="num" id="hours">—</div><small>Giờ</small></div>
-      <div class="unit"><div class="num" id="mins">—</div><small>Phút</small></div>
-      <div class="unit"><div class="num" id="secs">—</div><small>Giây</small></div>
     </div>
     <p class="muted" id="message">Đang tính thời gian còn lại…</p>
     <button class="a2hs" id="a2hs" type="button">📲 Thêm vào màn hình chính</button>
@@ -81,18 +78,16 @@ h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;margin:12px 0}.sub{color:va
     <ol id="steps"></ol>
     <button type="button" id="close">Đã hiểu</button>
   </div></div>
-  <footer>Chúc bạn có một kỳ nghỉ Tết thật vui và trọn vẹn ❤️</footer>
+  <footer>Chúc bạn có một kỳ nghỉ Tết thật vui và trọn vẹn ❤️<br>Cập nhật lần cuối: 14:25 21/12/2026</footer>
 </main>
 <script>
 const target = new Date(2027, 0, 29, 18, 0, 0);
-const ids = ["days","hours","mins","secs"];
 function update(){
   let diff = Math.max(0, target - new Date());
-  const vals = [Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];
-  ids.forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,"0"));
+  document.getElementById("days").textContent = Math.floor(diff/86400000);
   document.getElementById("message").textContent = diff ? "Mỗi ngày trôi qua là gần Tết thêm một chút ✨" : "Đã đến giờ nghỉ Tết rồi! 🥳";
 }
-update();setInterval(update,1000);
+update();setInterval(update,60000);
 
 const MSGS=["Giỏi lắm! Thêm một ngày gần Tết rồi 🎊","Cố lên, sắp được nghỉ rồi! 💪","Một ngày nữa đã xong, bạn quá đỉnh! 🌟","Tết đang gõ cửa rồi nè 🧧","Bạn làm tốt lắm, tự thưởng ly trà sữa nhé 🧋","Từng ngày một, rồi sẽ tới đích thôi 🏁","Hôm nay bạn đã cố gắng hết mình rồi 👏","Mai đào, mai mơ đang đợi bạn 🌸","Sắp được ngủ nướng rồi, ráng nha 😴","Bạn không hề đơn độc, cả team cùng chờ Tết 🤝","Giỏi quá, xứng đáng được nghỉ ngơi 🏖️","Bánh chưng đang chờ bạn đó 🥮","Thêm một dấu tick, thêm một bước tới kỳ nghỉ ✅","Hít thở sâu, bạn làm được mà 🌿","Tiến độ đẹp quá, cứ thế phát huy 🚀","Ngày mai sẽ nhẹ nhàng hơn hôm nay ☀️","Cố thêm chút nữa thôi, Tết đang rất gần ✨","Bạn là chiến binh cuối năm! 🛡️","Lì xì sắp về rồi, giữ vững tinh thần 🧧","Hôm nay cũng là một ngày tuyệt vời, cảm ơn bạn đã nỗ lực ❤️"];
 const HOLI={"2027-01-01":"Tết DL"};
@@ -123,7 +118,7 @@ function renderCal(){const box=document.getElementById("cal"),todayK=keyOf(new D
 renderCal();progress();
 
 /* Tự cập nhật: mỗi khi mở/quay lại app, hỏi server bản mới nhất; khác VER thì tải lại. Nhớ tăng VER mỗi lần sửa trang. */
-const VER="2026-12-21-4";
+const VER="2026-12-21-5";
 async function checkUpdate(){
   try{
     const r=await fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"});
