@@ -12,7 +12,7 @@
 .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff765e,#ffb86b);transition:width .3s}
 .wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px}
 .wk.head div{text-align:center;color:var(--muted);font-size:.75rem;font-weight:700;padding-bottom:2px}
-.day{position:relative;border-radius:12px;padding:8px 2px;text-align:center;min-height:58px;border:1px solid var(--line);background:#111725;color:#f7f8fc;font-family:inherit;font-size:.95rem}
+.day{position:relative;border-radius:12px;padding:8px 2px;text-align:center;min-height:46px;font-weight:700;border:1px solid var(--line);background:#111725;color:#f7f8fc;font-family:inherit;font-size:.95rem}
 .day small{display:block;font-size:.62rem;color:var(--muted);margin-top:2px}
 .day.off{background:transparent;border-style:dashed;color:#6f7893}
 .day.hol{background:#3b2440;border-style:solid;color:#ffad9e}
@@ -113,7 +113,7 @@ function renderCal(){const box=document.getElementById("cal"),todayK=keyOf(new D
     wk.forEach(d=>{const k=keyOf(d),b=document.createElement("button");b.type="button";
       const w=isWork(d)&&d<=endWork,h=HOLI[k];
       b.className="day"+(w?" work":h?" hol":" off")+(done.has(k)?" done":"")+(k===todayK?" today":"");
-      b.innerHTML=d.getDate()+"<small>"+(h||(w?WD[d.getDay()]:(d>endWork&&d.getDay()>0&&d.getDay()<6?"Nghỉ Tết":WD[d.getDay()])))+"</small>";
+      b.textContent=d.getDate();
       if(w){b.onclick=()=>{if(done.has(k))done.delete(k);else{done.add(k);let j;do{j=Math.floor(Math.random()*MSGS.length)}while(j===lastMsg);lastMsg=j;toast(MSGS[j]);}
         localStorage.setItem(KEY,JSON.stringify([...done]));renderCal();progress();};}else b.disabled=true;
       r.appendChild(b);});
