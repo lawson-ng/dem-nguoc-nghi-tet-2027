@@ -4,6 +4,28 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Đếm ngược nghỉ Tết 2027</title>
+<style>
+.cal{margin-top:16px;text-align:left}
+.cal h2{font-size:1.05rem;margin:0 0 6px}
+.prog{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin:0 0 8px}
+.bar{height:8px;border-radius:99px;background:#111725;border:1px solid var(--line);overflow:hidden;margin-bottom:14px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff765e,#ffb86b);transition:width .3s}
+.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px}
+.wk.head div{text-align:center;color:var(--muted);font-size:.75rem;font-weight:700;padding-bottom:2px}
+.day{position:relative;border-radius:12px;padding:8px 2px;text-align:center;min-height:58px;border:1px solid var(--line);background:#111725;color:#f7f8fc;font-family:inherit;font-size:.95rem}
+.day small{display:block;font-size:.62rem;color:var(--muted);margin-top:2px}
+.day.off{background:transparent;border-style:dashed;color:#6f7893}
+.day.hol{background:#3b2440;border-style:solid;color:#ffad9e}
+.day.work{cursor:pointer}
+.day.today{outline:2px solid #ff765e}
+.day.done{background:#ff765e;border-color:#ff765e;color:#fff}
+.day.done small{color:#fff}
+.day.done::after{content:"✓";position:absolute;top:2px;right:6px;font-weight:800;font-size:.8rem}
+.mon{color:#ffad9e;font-weight:700;font-size:.8rem;margin:12px 0 6px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.78rem;margin-top:12px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#ff765e;color:#fff;font-weight:700;padding:14px 20px;border-radius:16px;max-width:min(92vw,460px);text-align:center;box-shadow:0 12px 40px #0008;transition:.25s;z-index:10}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -45,6 +67,15 @@ h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;margin:12px 0}.sub{color:va
     <p class="muted" id="message">Đang tính thời gian còn lại…</p>
     <button class="a2hs" id="a2hs" type="button">📲 Thêm vào màn hình chính</button>
   </section>
+  <section class="hero cal">
+    <h2>🗓️ Lịch làm việc tới Tết</h2>
+    <div class="prog"><span id="progText">0/0 ngày làm việc</span><span id="progPct">0%</span></div>
+    <div class="bar"><i id="progBar"></i></div>
+    <div class="wk head"><div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div><div>CN</div></div>
+    <div id="cal"></div>
+    <div class="legend"><span>⬜ Ngày làm việc (bấm để tick)</span><span>┄ Cuối tuần</span><span>🟪 Nghỉ lễ</span></div>
+  </section>
+  <div class="toast" id="toast"></div>
   <div class="sheet" id="sheet"><div class="box">
     <h3>📲 Thêm vào màn hình chính</h3>
     <ol id="steps"></ol>
@@ -62,6 +93,34 @@ function update(){
   document.getElementById("message").textContent = diff ? "Mỗi ngày trôi qua là gần Tết thêm một chút ✨" : "Đã đến giờ nghỉ Tết rồi! 🥳";
 }
 update();setInterval(update,1000);
+
+const MSGS=["Giỏi lắm! Thêm một ngày gần Tết rồi 🎊","Cố lên, sắp được nghỉ rồi! 💪","Một ngày nữa đã xong, bạn quá đỉnh! 🌟","Tết đang gõ cửa rồi nè 🧧","Bạn làm tốt lắm, tự thưởng ly trà sữa nhé 🧋","Từng ngày một, rồi sẽ tới đích thôi 🏁","Hôm nay bạn đã cố gắng hết mình rồi 👏","Mai đào, mai mơ đang đợi bạn 🌸","Sắp được ngủ nướng rồi, ráng nha 😴","Bạn không hề đơn độc, cả team cùng chờ Tết 🤝","Giỏi quá, xứng đáng được nghỉ ngơi 🏖️","Bánh chưng đang chờ bạn đó 🥮","Thêm một dấu tick, thêm một bước tới kỳ nghỉ ✅","Hít thở sâu, bạn làm được mà 🌿","Tiến độ đẹp quá, cứ thế phát huy 🚀","Ngày mai sẽ nhẹ nhàng hơn hôm nay ☀️","Cố thêm chút nữa thôi, Tết đang rất gần ✨","Bạn là chiến binh cuối năm! 🛡️","Lì xì sắp về rồi, giữ vững tinh thần 🧧","Hôm nay cũng là một ngày tuyệt vời, cảm ơn bạn đã nỗ lực ❤️"];
+const HOLI={"2027-01-01":"Tết DL"};
+const WD=["CN","T2","T3","T4","T5","T6","T7"];
+const KEY="tet2027_done";
+let done=new Set(JSON.parse(localStorage.getItem(KEY)||"[]")),lastMsg=-1,toastT;
+const pad=n=>String(n).padStart(2,"0"),keyOf=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
+const startD=new Date(2026,11,21),endWork=new Date(2027,0,29),endShow=new Date(2027,0,31);
+function isWork(d){const w=d.getDay();return w>0&&w<6&&!HOLI[keyOf(d)];}
+const days=[];for(let d=new Date(startD);d<=endShow;d.setDate(d.getDate()+1))days.push(new Date(d));
+const workKeys=days.filter(d=>d<=endWork&&isWork(d)).map(keyOf);
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("show"),3200);}
+function progress(){const n=workKeys.filter(k=>done.has(k)).length,t=workKeys.length,p=Math.round(n/t*100);
+  document.getElementById("progText").textContent=n+"/"+t+" ngày làm việc đã tick";document.getElementById("progPct").textContent=p+"%";document.getElementById("progBar").style.width=p+"%";}
+function renderCal(){const box=document.getElementById("cal"),todayK=keyOf(new Date());box.innerHTML="";
+  for(let i=0;i<days.length;i+=7){const wk=days.slice(i,i+7),m=wk[0].getMonth()+1,y=wk[0].getFullYear();
+    const r=document.createElement("div");r.className="wk";
+    wk.forEach(d=>{const k=keyOf(d),b=document.createElement("button");b.type="button";
+      const w=isWork(d)&&d<=endWork,h=HOLI[k];
+      b.className="day"+(w?" work":h?" hol":" off")+(done.has(k)?" done":"")+(k===todayK?" today":"");
+      b.innerHTML=d.getDate()+"<small>"+(h||(w?WD[d.getDay()]:(d>endWork&&d.getDay()>0&&d.getDay()<6?"Nghỉ Tết":WD[d.getDay()])))+"</small>";
+      if(w){b.onclick=()=>{if(done.has(k))done.delete(k);else{done.add(k);let j;do{j=Math.floor(Math.random()*MSGS.length)}while(j===lastMsg);lastMsg=j;toast(MSGS[j]);}
+        localStorage.setItem(KEY,JSON.stringify([...done]));renderCal();progress();};}else b.disabled=true;
+      r.appendChild(b);});
+    const label=document.createElement("div");label.className="mon";label.textContent="Tuần "+pad(wk[0].getDate())+"/"+pad(m)+" – "+pad(wk[wk.length-1].getDate())+"/"+pad(wk[wk.length-1].getMonth()+1)+"/"+wk[wk.length-1].getFullYear();
+    box.appendChild(label);box.appendChild(r);}
+}
+renderCal();progress();
 
 const btn=document.getElementById("a2hs"),sheet=document.getElementById("sheet"),steps=document.getElementById("steps");
 const ua=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
