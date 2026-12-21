@@ -2,127 +2,129 @@
 <html lang="vi">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Đếm ngược nghỉ Tết 2027</title>
-<style>
-.hero.simple{padding:18px 20px}
-.hero.simple .count{margin:8px 0 4px}
-.hero.simple .unit{background:none;border:0;padding:0}
-.hero.simple .a2hs{margin-top:10px;padding:10px 16px;font-size:.9rem}
-.cal{margin-top:16px;text-align:left}
-.cal h2{font-size:1.05rem;margin:0 0 6px}
-.prog{display:flex;justify-content:space-between;color:var(--muted);font-size:.9rem;margin:0 0 8px}
-.bar{height:8px;border-radius:99px;background:#111725;border:1px solid var(--line);overflow:hidden;margin-bottom:14px}
-.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#ff765e,#ffb86b);transition:width .3s}
-.wk{display:grid;grid-template-columns:repeat(7,1fr);gap:6px;margin-bottom:6px}
-.wk.head div{text-align:center;color:var(--muted);font-size:.75rem;font-weight:700;padding-bottom:2px}
-.day{position:relative;border-radius:12px;padding:8px 2px;text-align:center;min-height:46px;font-weight:700;border:1px solid var(--line);background:#111725;color:#f7f8fc;font-family:inherit;font-size:.95rem}
-.day small{display:block;font-size:.62rem;color:var(--muted);margin-top:2px}
-.day.off{background:transparent;border-style:dashed;color:#6f7893}
-.day.hol{background:#3b2440;border-style:solid;color:#ffad9e}
-.day.work{cursor:pointer}
-.day.today{outline:2px solid #ff765e}
-.day.done{background:#ff765e;border-color:#ff765e;color:#fff}
-.day.done small{color:#fff}
-.day.done::after{content:"✓";position:absolute;top:2px;right:6px;font-weight:800;font-size:.8rem}
-.mon{color:#ffad9e;font-weight:700;font-size:.8rem;margin:12px 0 6px}
-.legend{display:flex;gap:14px;flex-wrap:wrap;color:var(--muted);font-size:.78rem;margin-top:12px}
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#ff765e;color:#fff;font-weight:700;padding:14px 20px;border-radius:16px;max-width:min(92vw,460px);text-align:center;box-shadow:0 12px 40px #0008;transition:.25s;z-index:10}
-.toast.show{opacity:1;transform:translate(-50%,0)}
-</style>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-title" content="Đếm ngược Tết">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="theme-color" content="#10131d">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#fff6ea">
 <style>
-.a2hs{margin-top:16px;padding:14px 22px;border:0;border-radius:14px;background:#ff765e;color:#fff;font-weight:700;font-size:1rem;font-family:inherit;cursor:pointer}
+*{box-sizing:border-box}
+body{margin:0;font-family:"Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",sans-serif;background:#fff6ea;color:#2b2118;min-height:100vh;padding:max(28px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+main{max-width:440px;margin:auto;display:flex;flex-direction:column;gap:16px}
+h1{font-size:20px;font-weight:800;margin:0}
+.card{background:#fff;border-radius:28px;box-shadow:0 6px 24px #e8c9a633}
+.hero{padding:20px;display:flex;align-items:center;gap:20px}
+.ring{position:relative;width:128px;height:128px;flex:none}
+.ring svg{display:block}
+.ring .mid{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.ring b{font-size:40px;font-weight:800;line-height:1}
+.ring span{font-size:12px;color:#6a5a4b;margin-top:2px}
+.info{display:flex;flex-direction:column;gap:6px;font-size:14px;color:#6a5a4b}
+.info .d{font-size:18px;font-weight:700;color:#2b2118}
+.info b{color:#2b2118}
+.a2hs{align-self:flex-start;margin-top:6px;padding:8px 12px;border:0;border-radius:12px;background:#fde6cf;color:#7a3a14;font-weight:600;font-size:13px;font-family:inherit;cursor:pointer}
 .a2hs.hide{display:none}
-.sheet{position:fixed;inset:0;background:#000a;display:none;align-items:flex-end;justify-content:center;z-index:9}
+.cal{padding:18px 14px 14px}
+.wk{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.wk.head{margin-bottom:8px}
+.wk.head div{text-align:center;font-size:12px;font-weight:700;color:#6a5a4b}
+#cal{display:flex;flex-direction:column;gap:6px}
+.day{height:44px;border-radius:14px;font-size:15px;font-weight:600;font-family:inherit;border:1.5px solid transparent;background:transparent;color:#7a6755;padding:0}
+.day.work{border-color:#f3dcc3;background:#fffaf3;color:#2b2118;cursor:pointer}
+.day.hol{background:#fde0e6;color:#a3304d}
+.day.done{background:#f4623a;border-color:#f4623a;color:#fff}
+.day.today{box-shadow:0 0 0 3px #ffd2c2}
+.legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:#6a5a4b}
+footer{text-align:center;font-size:12px;color:#6a5a4b;padding-top:4px}
+.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#f4623a;color:#fff;font-weight:600;font-size:15px;padding:14px 20px;border-radius:18px;width:max-content;max-width:min(92vw,420px);text-align:center;box-shadow:0 10px 30px #f4623a55;transition:.25s;z-index:10}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.sheet{position:fixed;inset:0;background:#2b211888;display:none;align-items:flex-end;justify-content:center;z-index:9}
 .sheet.show{display:flex}
-.sheet .box{background:#1b2030;border:1px solid #343d55;border-radius:22px 22px 0 0;padding:24px 22px 30px;max-width:520px;width:100%}
-.sheet h3{margin:0 0 12px}.sheet ol{padding-left:20px;line-height:1.8;color:#dfe3ee}
-.sheet button{margin-top:12px;width:100%;padding:12px;border:0;border-radius:12px;background:#30384d;color:#fff;font:inherit;font-weight:700;cursor:pointer}
-</style>
-<style>
-:root{color-scheme:dark;--bg:#10131d;--card:#1b2030;--muted:#aab2c5;--accent:#ff765e;--line:#30384d}
-*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 15% 0%,#3b2440 0,transparent 34%),radial-gradient(circle at 90% 10%,#173b4a 0,transparent 30%),var(--bg);color:#f7f8fc;min-height:100vh;padding:28px 16px}
-main{max-width:900px;margin:auto}.eyebrow{color:#ffad9e;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
-h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;margin:12px 0}.sub{color:var(--muted);font-size:1.05rem}
-.hero,.card{background:linear-gradient(145deg,rgba(35,42,62,.96),rgba(23,28,43,.96));border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,34px);box-shadow:0 18px 60px #0003}
-.hero{margin-top:26px;text-align:center}.count{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:26px 0}.unit{min-width:105px;padding:18px 14px;background:#111725;border:1px solid #343d55;border-radius:16px}.num{font-size:clamp(2.4rem,8vw,4.2rem);font-weight:850;line-height:1;color:#ff8069;font-variant-numeric:tabular-nums}.unit small{display:block;color:var(--muted);margin-top:8px}.target{font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}.card h2{font-size:1.05rem;margin:0 0 14px}.big{font-size:2rem;font-weight:800;color:#fff}.muted{color:var(--muted)}.timeline{margin:0;padding:0;list-style:none}.timeline li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.timeline li:last-child{border:0}.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);margin-top:7px;flex:none}.date{font-weight:750}.note{font-size:.88rem;color:var(--muted);line-height:1.55;margin-top:18px}footer{text-align:center;color:#8992a8;font-size:.82rem;padding:24px 0}
+.sheet .box{background:#fff;border-radius:24px 24px 0 0;padding:24px 22px 30px;max-width:480px;width:100%}
+.sheet h3{margin:0 0 10px}.sheet ol{padding-left:20px;line-height:1.8;color:#4a3b2e}
+.sheet button{margin-top:10px;width:100%;padding:12px;border:0;border-radius:14px;background:#f4623a;color:#fff;font:inherit;font-weight:700;cursor:pointer}
 </style>
 </head>
 <body>
 <main>
-  <div class="eyebrow">Kế hoạch nghỉ Tết • 2027</div>
-  <h1>Cố lên, Tết đang đến! 🎊</h1>
-  <p class="sub">Đếm ngược đến ngày làm việc cuối cùng của bạn.</p>
-  <section class="hero simple">
-    <div class="eyebrow">Ngày làm việc cuối cùng: T6 29/01/2027</div>
-    <div class="count" aria-live="polite">
-      <div class="unit"><div class="num" id="days">—</div><small>ngày làm việc còn lại</small></div>
+  <h1>Đếm ngược nghỉ Tết 2027</h1>
+  <section class="card hero">
+    <div class="ring" aria-live="polite">
+      <svg width="128" height="128" viewBox="0 0 128 128" aria-hidden="true">
+        <circle cx="64" cy="64" r="52" fill="none" stroke="#fde6cf" stroke-width="12"/>
+        <circle id="arc" cx="64" cy="64" r="52" fill="none" stroke="#f4623a" stroke-width="12" stroke-linecap="round" transform="rotate(-90 64 64)"/>
+      </svg>
+      <div class="mid"><b id="days">—</b><span>ngày còn lại</span></div>
     </div>
-    <button class="a2hs" id="a2hs" type="button">📲 Thêm vào màn hình chính</button>
+    <div class="info">
+      <div>Ngày làm việc cuối cùng</div>
+      <div class="d">T6, 29/01/2027</div>
+      <div>Đã tick <b id="progText">0/0</b> ngày · <span id="progPct">0%</span></div>
+      <button class="a2hs" id="a2hs" type="button">Thêm vào màn hình chính</button>
+    </div>
   </section>
-  <section class="hero cal">
-    <h2>🗓️ Lịch làm việc tới Tết</h2>
-    <div class="prog"><span id="progText">0/0 ngày làm việc</span><span id="progPct">0%</span></div>
-    <div class="bar"><i id="progBar"></i></div>
+  <section class="card cal">
     <div class="wk head"><div>T2</div><div>T3</div><div>T4</div><div>T5</div><div>T6</div><div>T7</div><div>CN</div></div>
     <div id="cal"></div>
-    <div class="legend"><span>⬜ Ngày làm việc (bấm để tick)</span><span>┄ Cuối tuần</span><span>🟪 Nghỉ lễ</span></div>
+    <div class="legend"><span>Ô trắng: bấm để tick</span><span>Hồng: nghỉ lễ</span><span>Xám: cuối tuần</span></div>
   </section>
-  <div class="toast" id="toast"></div>
-  <div class="sheet" id="sheet"><div class="box">
-    <h3>📲 Thêm vào màn hình chính</h3>
-    <ol id="steps"></ol>
-    <button type="button" id="close">Đã hiểu</button>
-  </div></div>
-  <footer>Chúc bạn có một kỳ nghỉ Tết thật vui và trọn vẹn ❤️<br>Cập nhật lần cuối: 14:30 21/12/2026</footer>
+  <footer>Cập nhật lần cuối: 14:36 21/12/2026</footer>
 </main>
+<div class="toast" id="toast"></div>
+<div class="sheet" id="sheet"><div class="box">
+  <h3>Thêm vào màn hình chính</h3>
+  <ol id="steps"></ol>
+  <button type="button" id="close">Đã hiểu</button>
+</div></div>
 <script>
-const target = new Date(2027, 0, 29, 18, 0, 0);
-function update(){
-  const now = new Date(), t = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-  if (now >= new Date(t.getFullYear(), t.getMonth(), t.getDate(), 18)) t.setDate(t.getDate() + 1);
-  let n = 0;
-  for (; t <= endWork; t.setDate(t.getDate() + 1)) if (isWork(t)) n++;
-  document.getElementById("days").textContent = n;
-}
-
-const MSGS=["Giỏi lắm! Thêm một ngày gần Tết rồi 🎊","Cố lên, sắp được nghỉ rồi! 💪","Một ngày nữa đã xong, bạn quá đỉnh! 🌟","Tết đang gõ cửa rồi nè 🧧","Bạn làm tốt lắm, tự thưởng ly trà sữa nhé 🧋","Từng ngày một, rồi sẽ tới đích thôi 🏁","Hôm nay bạn đã cố gắng hết mình rồi 👏","Mai đào, mai mơ đang đợi bạn 🌸","Sắp được ngủ nướng rồi, ráng nha 😴","Bạn không hề đơn độc, cả team cùng chờ Tết 🤝","Giỏi quá, xứng đáng được nghỉ ngơi 🏖️","Bánh chưng đang chờ bạn đó 🥮","Thêm một dấu tick, thêm một bước tới kỳ nghỉ ✅","Hít thở sâu, bạn làm được mà 🌿","Tiến độ đẹp quá, cứ thế phát huy 🚀","Ngày mai sẽ nhẹ nhàng hơn hôm nay ☀️","Cố thêm chút nữa thôi, Tết đang rất gần ✨","Bạn là chiến binh cuối năm! 🛡️","Lì xì sắp về rồi, giữ vững tinh thần 🧧","Hôm nay cũng là một ngày tuyệt vời, cảm ơn bạn đã nỗ lực ❤️"];
-const HOLI={"2027-01-01":"Tết DL"};
-const WD=["CN","T2","T3","T4","T5","T6","T7"];
+const VER="2026-12-21-8"; /* Tăng số này mỗi lần sửa trang để điện thoại tự cập nhật. */
+const MSGS=["Giỏi lắm! Thêm một ngày gần Tết rồi","Cố lên, sắp được nghỉ rồi!","Một ngày nữa đã xong, bạn quá đỉnh!","Tết đang gõ cửa rồi nè","Bạn làm tốt lắm, tự thưởng ly trà sữa nhé","Từng ngày một, rồi sẽ tới đích thôi","Hôm nay bạn đã cố gắng hết mình rồi","Mai đào, mai mơ đang đợi bạn","Sắp được ngủ nướng rồi, ráng nha","Giỏi quá, xứng đáng được nghỉ ngơi","Bánh chưng đang chờ bạn đó","Thêm một dấu tick, thêm một bước tới kỳ nghỉ","Hít thở sâu, bạn làm được mà","Tiến độ đẹp quá, cứ thế phát huy","Cố thêm chút nữa thôi, Tết đang rất gần","Lì xì sắp về rồi, giữ vững tinh thần"];
+const HOLI={"2027-01-01":1};
 const KEY="tet2027_done";
-let done=new Set(JSON.parse(localStorage.getItem(KEY)||"[]")),lastMsg=-1,toastT;
 const pad=n=>String(n).padStart(2,"0"),keyOf=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
-const startD=new Date(2026,11,21),endWork=new Date(2027,0,29),endShow=new Date(2027,0,31);
-function isWork(d){const w=d.getDay();return w>0&&w<6&&!HOLI[keyOf(d)];}
-const days=[];for(let d=new Date(startD);d<=endShow;d.setDate(d.getDate()+1))days.push(new Date(d));
-const workKeys=days.filter(d=>d<=endWork&&isWork(d)).map(keyOf);
-function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("show"),3200);}
-function progress(){const n=workKeys.filter(k=>done.has(k)).length,t=workKeys.length,p=Math.round(n/t*100);
-  document.getElementById("progText").textContent=n+"/"+t+" ngày làm việc đã tick";document.getElementById("progPct").textContent=p+"%";document.getElementById("progBar").style.width=p+"%";}
-function renderCal(){const box=document.getElementById("cal"),todayK=keyOf(new Date());box.innerHTML="";
-  for(let i=0;i<days.length;i+=7){const wk=days.slice(i,i+7),m=wk[0].getMonth()+1,y=wk[0].getFullYear();
-    const r=document.createElement("div");r.className="wk";
-    wk.forEach(d=>{const k=keyOf(d),b=document.createElement("button");b.type="button";
-      const w=isWork(d)&&d<=endWork,h=HOLI[k];
-      b.className="day"+(w?" work":h?" hol":" off")+(done.has(k)?" done":"")+(k===todayK?" today":"");
-      b.textContent=d.getDate();
-      if(w){b.onclick=()=>{if(done.has(k))done.delete(k);else{done.add(k);let j;do{j=Math.floor(Math.random()*MSGS.length)}while(j===lastMsg);lastMsg=j;toast(MSGS[j]);}
-        localStorage.setItem(KEY,JSON.stringify([...done]));renderCal();progress();};}else b.disabled=true;
-      r.appendChild(b);});
-    const label=document.createElement("div");label.className="mon";label.textContent="Tuần "+pad(wk[0].getDate())+"/"+pad(m)+" – "+pad(wk[wk.length-1].getDate())+"/"+pad(wk[wk.length-1].getMonth()+1)+"/"+wk[wk.length-1].getFullYear();
-    box.appendChild(label);box.appendChild(r);}
-}
-renderCal();progress();
-update();setInterval(update,60000);
+const endWork=new Date(2027,0,29);
+let done=new Set(JSON.parse(localStorage.getItem(KEY)||"[]")),lastMsg=-1,toastT;
+const isWork=d=>d.getDay()>0&&d.getDay()<6&&!HOLI[keyOf(d)]&&d<=endWork;
+const days=[];for(let i=0;i<42;i++)days.push(new Date(2026,11,21+i));
+const workKeys=days.filter(isWork).map(keyOf);
 
-/* Tự cập nhật: mỗi khi mở/quay lại app, hỏi server bản mới nhất; khác VER thì tải lại. Nhớ tăng VER mỗi lần sửa trang. */
-const VER="2026-12-21-7";
+function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("show"),3200);}
+function countLeft(){
+  const now=new Date(),t=new Date(now.getFullYear(),now.getMonth(),now.getDate()+(now.getHours()>=18?1:0));
+  let n=0;for(;t<=endWork;t.setDate(t.getDate()+1))if(isWork(t))n++;
+  document.getElementById("days").textContent=n;
+}
+function progress(){
+  const got=workKeys.filter(k=>done.has(k)).length,total=workKeys.length,C=2*Math.PI*52;
+  document.getElementById("progText").textContent=got+"/"+total;
+  document.getElementById("progPct").textContent=Math.round(got/total*100)+"%";
+  const arc=document.getElementById("arc");arc.setAttribute("stroke-dasharray",C);arc.setAttribute("stroke-dashoffset",C*(1-got/total));
+}
+function renderCal(){
+  const box=document.getElementById("cal"),todayK=keyOf(new Date());box.innerHTML="";
+  for(let i=0;i<days.length;i+=7){
+    const row=document.createElement("div");row.className="wk";
+    days.slice(i,i+7).forEach(d=>{
+      const k=keyOf(d),b=document.createElement("button");b.type="button";b.textContent=d.getDate();
+      const w=isWork(d);
+      b.className="day"+(w?" work":"")+(HOLI[k]?" hol":"")+(done.has(k)?" done":"")+(k===todayK?" today":"");
+      b.setAttribute("aria-label","Ngày "+d.getDate()+"/"+(d.getMonth()+1));
+      if(w){b.onclick=()=>{
+        if(done.has(k))done.delete(k);
+        else{done.add(k);let j;do{j=Math.floor(Math.random()*MSGS.length)}while(j===lastMsg);lastMsg=j;toast(MSGS[j]);}
+        localStorage.setItem(KEY,JSON.stringify([...done]));renderCal();progress();
+      };}else b.disabled=true;
+      row.appendChild(b);
+    });
+    box.appendChild(row);
+  }
+}
+renderCal();progress();countLeft();setInterval(countLeft,60000);
+
+/* Tự cập nhật: mỗi khi mở/quay lại app, hỏi server bản mới nhất; khác VER thì tải lại. */
 async function checkUpdate(){
   try{
     const r=await fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"});
@@ -133,17 +135,17 @@ async function checkUpdate(){
 checkUpdate();
 document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpdate();});
 
+/* Nút thêm vào màn hình chính */
 const btn=document.getElementById("a2hs"),sheet=document.getElementById("sheet"),steps=document.getElementById("steps");
 const ua=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
-const standalone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;
+if(navigator.standalone||matchMedia("(display-mode: standalone)").matches)btn.classList.add("hide");
 let deferred=null;
-if(standalone)btn.classList.add("hide");
 addEventListener("beforeinstallprompt",e=>{e.preventDefault();deferred=e;});
-btn.onclick=async()=>{
+btn.onclick=()=>{
   if(deferred){deferred.prompt();deferred=null;return;}
   const s=isIOS
-    ?(/CriOS|FxiOS|EdgiOS/.test(ua)?["Mở trang này bằng <b>Safari</b> (iOS chỉ cho thêm từ Safari)","Bấm nút <b>Chia sẻ</b> ⬆️ ở thanh dưới","Chọn <b>Thêm vào Màn hình chính</b>, rồi bấm <b>Thêm</b>"]
-      :["Bấm nút <b>Chia sẻ</b> ⬆️ ở thanh dưới của Safari","Kéo xuống, chọn <b>Thêm vào Màn hình chính</b>","Bấm <b>Thêm</b> ở góc trên bên phải"])
+    ?(/CriOS|FxiOS|EdgiOS/.test(ua)?["Mở trang này bằng <b>Safari</b> (iOS chỉ cho thêm từ Safari)","Bấm nút <b>Chia sẻ</b> ở thanh dưới","Chọn <b>Thêm vào Màn hình chính</b>, rồi bấm <b>Thêm</b>"]
+      :["Bấm nút <b>Chia sẻ</b> ở thanh dưới của Safari","Kéo xuống, chọn <b>Thêm vào Màn hình chính</b>","Bấm <b>Thêm</b> ở góc trên bên phải"])
     :["Mở menu ⋮ của trình duyệt","Chọn <b>Thêm vào màn hình chính</b> / <b>Cài đặt ứng dụng</b>"];
   steps.innerHTML=s.map(x=>"<li>"+x+"</li>").join("");sheet.classList.add("show");
 };
