@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Đếm ngược nghỉ Tết 2027</title>
+<style>
+:root{color-scheme:dark;--bg:#10131d;--card:#1b2030;--muted:#aab2c5;--accent:#ff765e;--line:#30384d}
+*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 15% 0%,#3b2440 0,transparent 34%),radial-gradient(circle at 90% 10%,#173b4a 0,transparent 30%),var(--bg);color:#f7f8fc;min-height:100vh;padding:28px 16px}
+main{max-width:900px;margin:auto}.eyebrow{color:#ffad9e;font-weight:700;letter-spacing:.12em;text-transform:uppercase;font-size:.78rem}
+h1{font-size:clamp(2rem,6vw,3.5rem);line-height:1.05;margin:12px 0}.sub{color:var(--muted);font-size:1.05rem}
+.hero,.card{background:linear-gradient(145deg,rgba(35,42,62,.96),rgba(23,28,43,.96));border:1px solid var(--line);border-radius:24px;padding:clamp(20px,4vw,34px);box-shadow:0 18px 60px #0003}
+.hero{margin-top:26px;text-align:center}.count{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:26px 0}.unit{min-width:105px;padding:18px 14px;background:#111725;border:1px solid #343d55;border-radius:16px}.num{font-size:clamp(2.4rem,8vw,4.2rem);font-weight:850;line-height:1;color:#ff8069;font-variant-numeric:tabular-nums}.unit small{display:block;color:var(--muted);margin-top:8px}.target{font-weight:700}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:16px}.card h2{font-size:1.05rem;margin:0 0 14px}.big{font-size:2rem;font-weight:800;color:#fff}.muted{color:var(--muted)}.timeline{margin:0;padding:0;list-style:none}.timeline li{display:flex;gap:12px;padding:11px 0;border-bottom:1px solid var(--line)}.timeline li:last-child{border:0}.dot{width:10px;height:10px;border-radius:50%;background:var(--accent);margin-top:7px;flex:none}.date{font-weight:750}.note{font-size:.88rem;color:var(--muted);line-height:1.55;margin-top:18px}footer{text-align:center;color:#8992a8;font-size:.82rem;padding:24px 0}
+</style>
+</head>
+<body>
+<main>
+  <div class="eyebrow">Kế hoạch nghỉ Tết • 2027</div>
+  <h1>Cố lên, Tết đang đến! 🎊</h1>
+  <p class="sub">Đếm ngược đến ngày làm việc cuối cùng của bạn.</p>
+  <section class="hero">
+    <div class="eyebrow">Ngày làm việc cuối cùng</div>
+    <h2 class="target">Thứ Sáu, 29/01/2027</h2>
+    <div class="count" aria-live="polite">
+      <div class="unit"><div class="num" id="days">—</div><small>Ngày</small></div>
+      <div class="unit"><div class="num" id="hours">—</div><small>Giờ</small></div>
+      <div class="unit"><div class="num" id="mins">—</div><small>Phút</small></div>
+      <div class="unit"><div class="num" id="secs">—</div><small>Giây</small></div>
+    </div>
+    <p class="muted" id="message">Đang tính thời gian còn lại…</p>
+  </section>
+  <section class="grid">
+    <article class="card">
+      <h2>🏖️ Kế hoạch nghỉ</h2>
+      <div class="big">13 ngày</div>
+      <p class="muted">Từ 30/01 đến hết 10/02/2027</p>
+      <p class="note">Gồm cuối tuần, 3 ngày phép và kỳ nghỉ Tết của công ty.</p>
+    </article>
+    <article class="card">
+      <h2>🗓️ Ngày làm việc cần xin phép</h2>
+      <div class="big">3 ngày</div>
+      <p class="muted">Thứ Hai 01/02 – Thứ Tư 03/02</p>
+      <p class="note">Sau khi dùng 3 ngày phép, bạn còn 1,5 ngày phép.</p>
+    </article>
+    <article class="card">
+      <h2>🎉 Ngày đi làm lại</h2>
+      <div class="big">11/02/2027</div>
+      <p class="muted">Thứ Năm • Mùng 6 Tết</p>
+      <p class="note">Theo lịch nghỉ Tết công ty bạn đã gửi.</p>
+    </article>
+  </section>
+  <section class="card" style="margin-top:16px">
+    <h2>📌 Lịch trình của bạn</h2>
+    <ul class="timeline">
+      <li><span class="dot"></span><div><div class="date">29/01/2027 • Thứ Sáu</div><div class="muted">Ngày làm việc cuối cùng</div></div></li>
+      <li><span class="dot"></span><div><div class="date">30–31/01 • Thứ Bảy – Chủ nhật</div><div class="muted">Nghỉ cuối tuần</div></div></li>
+      <li><span class="dot"></span><div><div class="date">01–03/02 • Thứ Hai – Thứ Tư</div><div class="muted">Nghỉ phép: 3 ngày</div></div></li>
+      <li><span class="dot"></span><div><div class="date">04–10/02</div><div class="muted">Nghỉ Tết theo lịch công ty</div></div></li>
+      <li><span class="dot"></span><div><div class="date">11/02/2027 • Thứ Năm</div><div class="muted">Đi làm lại</div></div></li>
+    </ul>
+  </section>
+  <footer>Chúc bạn có một kỳ nghỉ Tết thật vui và trọn vẹn ❤️</footer>
+</main>
+<script>
+const target = new Date(2027, 0, 29, 18, 0, 0);
+const ids = ["days","hours","mins","secs"];
+function update(){
+  let diff = Math.max(0, target - new Date());
+  const vals = [Math.floor(diff/86400000),Math.floor(diff/3600000)%24,Math.floor(diff/60000)%60,Math.floor(diff/1000)%60];
+  ids.forEach((id,i)=>document.getElementById(id).textContent=String(vals[i]).padStart(2,"0"));
+  document.getElementById("message").textContent = diff ? "Mỗi ngày trôi qua là gần Tết thêm một chút ✨" : "Đã đến giờ nghỉ Tết rồi! 🥳";
+}
+update();setInterval(update,1000);
+</script>
+</body>
+</html>
