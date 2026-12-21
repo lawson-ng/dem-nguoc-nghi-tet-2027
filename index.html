@@ -122,6 +122,18 @@ function renderCal(){const box=document.getElementById("cal"),todayK=keyOf(new D
 }
 renderCal();progress();
 
+/* Tự cập nhật: mỗi khi mở/quay lại app, hỏi server bản mới nhất; khác VER thì tải lại. Nhớ tăng VER mỗi lần sửa trang. */
+const VER="2026-12-21-4";
+async function checkUpdate(){
+  try{
+    const r=await fetch(location.pathname+"?_="+Date.now(),{cache:"no-store"});
+    const m=(await r.text()).match(/const VER="([^"]+)"/);
+    if(m&&m[1]!==VER)location.replace(location.pathname+"?v="+encodeURIComponent(m[1]));
+  }catch(e){}
+}
+checkUpdate();
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)checkUpdate();});
+
 const btn=document.getElementById("a2hs"),sheet=document.getElementById("sheet"),steps=document.getElementById("steps");
 const ua=navigator.userAgent,isIOS=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==="MacIntel"&&navigator.maxTouchPoints>1);
 const standalone=navigator.standalone||matchMedia("(display-mode: standalone)").matches;
