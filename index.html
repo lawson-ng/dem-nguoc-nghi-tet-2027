@@ -39,8 +39,33 @@ h1{font-size:20px;font-weight:800;margin:0}
 .day.today{box-shadow:0 0 0 3px #ffd2c2}
 .legend{display:flex;gap:14px;flex-wrap:wrap;margin-top:12px;font-size:12px;color:#6a5a4b}
 footer{text-align:center;font-size:12px;color:#6a5a4b;padding-top:4px}
-.toast{position:fixed;left:50%;bottom:max(24px,env(safe-area-inset-bottom));transform:translate(-50%,30px);opacity:0;pointer-events:none;background:#f4623a;color:#fff;font-weight:600;font-size:15px;padding:14px 20px;border-radius:18px;width:max-content;max-width:min(92vw,420px);text-align:center;box-shadow:0 10px 30px #f4623a55;transition:.25s;z-index:10}
-.toast.show{opacity:1;transform:translate(-50%,0)}
+.day{position:relative}
+.day.pop{animation:pop .5s cubic-bezier(.34,1.56,.64,1)}
+.burst{position:absolute;left:50%;top:50%;width:0;height:0;pointer-events:none;z-index:5}
+.burst i{position:absolute;left:0;top:0;width:7px;height:7px;border-radius:2px;animation:fly .7s ease-out forwards}
+.burst i:nth-child(even){border-radius:50%;width:9px;height:9px}
+.burst u{position:absolute;left:0;top:0;width:44px;height:44px;border-radius:50%;border:3px solid #f4623a;animation:wave .6s ease-out forwards}
+.ring.pulse{animation:ringPulse .5s ease-out}
+#arc{transition:stroke-dashoffset .7s cubic-bezier(.3,1.2,.5,1)}
+@keyframes pop{0%{transform:scale(1)}35%{transform:scale(1.28) rotate(-4deg)}65%{transform:scale(.92) rotate(2deg)}100%{transform:scale(1)}}
+@keyframes fly{0%{transform:translate(-50%,-50%) scale(1) rotate(0);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.3) rotate(220deg);opacity:0}}
+@keyframes wave{0%{transform:translate(-50%,-50%) scale(.4);opacity:.7}100%{transform:translate(-50%,-50%) scale(2.2);opacity:0}}
+@keyframes ringPulse{0%{transform:scale(1)}40%{transform:scale(1.06)}100%{transform:scale(1)}}
+@keyframes fade{0%{opacity:0}100%{opacity:1}}
+@keyframes popIn{0%{transform:scale(.6);opacity:0}60%{transform:scale(1.06);opacity:1}100%{transform:scale(1)}}
+@keyframes stamp{0%{transform:rotate(-14deg) scale(3.2);opacity:0}60%{transform:rotate(-14deg) scale(.9);opacity:1}100%{transform:rotate(-14deg) scale(1);opacity:1}}
+.modal{position:fixed;inset:0;z-index:10;background:#2b211866;display:none;align-items:center;justify-content:center;padding:20px;animation:fade .25s}
+.modal.show{display:flex}
+@keyframes spark{0%{transform:scale(0);opacity:1}100%{transform:scale(1.7);opacity:0}}
+.paper{position:relative;width:min(100%,320px);background:linear-gradient(160deg,#ffe8d2,#efe1fb);border-radius:30px;padding:46px 26px 34px;text-align:center;overflow:hidden;box-shadow:0 24px 60px #5a3d7a44;animation:popIn .5s cubic-bezier(.34,1.3,.64,1)}
+.paper .hd{font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:#7b5cd6}
+.paper .tx{font-size:24px;line-height:1.3;font-weight:800;margin:12px 0 14px}
+.paper .dl{font-size:13px;color:#5d4a73}
+.fw{position:absolute;width:6px;height:6px;border-radius:50%;animation:spark 1.3s ease-out infinite}
+.fw.a{left:46px;top:40px;background:#f4623a;box-shadow:0 -16px #f4623a,11px -11px #ffb347,16px 0 #ff8fa3,11px 11px #7bd389,0 16px #f4623a,-11px 11px #ffd166,-16px 0 #ff8fa3,-11px -11px #ffb347}
+.fw.b{right:44px;top:56px;background:#7b5cd6;box-shadow:0 -16px #7b5cd6,11px -11px #ffb347,16px 0 #f4623a,11px 11px #ff8fa3,0 16px #7b5cd6,-11px 11px #7bd389,-16px 0 #f4623a,-11px -11px #ffd166;animation-delay:.5s}
+.fw.c{left:54%;top:22px;width:5px;height:5px;background:#ffb347;box-shadow:0 -13px #ffb347,9px -9px #f4623a,13px 0 #7bd389,9px 9px #ff8fa3,0 13px #ffb347,-9px 9px #7b5cd6,-13px 0 #f4623a,-9px -9px #ffd166;animation-delay:.9s}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 .sheet{position:fixed;inset:0;background:#2b211888;display:none;align-items:flex-end;justify-content:center;z-index:9}
 .sheet.show{display:flex}
 .sheet .box{background:#fff;border-radius:24px 24px 0 0;padding:24px 22px 30px;max-width:480px;width:100%}
@@ -71,16 +96,16 @@ footer{text-align:center;font-size:12px;color:#6a5a4b;padding-top:4px}
     <div id="cal"></div>
     <div class="legend"><span>Ô trắng: bấm để tick</span><span>Hồng: nghỉ lễ</span><span>Xám: cuối tuần</span></div>
   </section>
-  <footer>Cập nhật lần cuối: 14:36 21/12/2026</footer>
+  <footer>Cập nhật lần cuối: 14:56 21/12/2026</footer>
 </main>
-<div class="toast" id="toast"></div>
+<div class="modal" id="modal"><div class="paper"><span class="fw a" aria-hidden="true"></span><span class="fw b" aria-hidden="true"></span><span class="fw c" aria-hidden="true"></span><div class="hd">Chúc mừng!</div><div class="tx" id="mText"></div><div class="dl" id="mDay"></div></div></div>
 <div class="sheet" id="sheet"><div class="box">
   <h3>Thêm vào màn hình chính</h3>
   <ol id="steps"></ol>
   <button type="button" id="close">Đã hiểu</button>
 </div></div>
 <script>
-const VER="2026-12-21-8"; /* Tăng số này mỗi lần sửa trang để điện thoại tự cập nhật. */
+const VER="2026-12-21-9"; /* Tăng số này mỗi lần sửa trang để điện thoại tự cập nhật. */
 const MSGS=["Giỏi lắm! Thêm một ngày gần Tết rồi","Cố lên, sắp được nghỉ rồi!","Một ngày nữa đã xong, bạn quá đỉnh!","Tết đang gõ cửa rồi nè","Bạn làm tốt lắm, tự thưởng ly trà sữa nhé","Từng ngày một, rồi sẽ tới đích thôi","Hôm nay bạn đã cố gắng hết mình rồi","Mai đào, mai mơ đang đợi bạn","Sắp được ngủ nướng rồi, ráng nha","Giỏi quá, xứng đáng được nghỉ ngơi","Bánh chưng đang chờ bạn đó","Thêm một dấu tick, thêm một bước tới kỳ nghỉ","Hít thở sâu, bạn làm được mà","Tiến độ đẹp quá, cứ thế phát huy","Cố thêm chút nữa thôi, Tết đang rất gần","Lì xì sắp về rồi, giữ vững tinh thần"];
 const HOLI={"2027-01-01":1};
 const KEY="tet2027_done";
@@ -91,7 +116,25 @@ const isWork=d=>d.getDay()>0&&d.getDay()<6&&!HOLI[keyOf(d)]&&d<=endWork;
 const days=[];for(let i=0;i<42;i++)days.push(new Date(2026,11,21+i));
 const workKeys=days.filter(isWork).map(keyOf);
 
-function toast(t){const el=document.getElementById("toast");el.textContent=t;el.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove("show"),3200);}
+const modal=document.getElementById("modal");
+function showModal(day,text){
+  document.getElementById("mDay").textContent="Ngày "+day+" · còn "+document.getElementById("days").textContent+" ngày làm việc";document.getElementById("mText").textContent=text;
+  modal.classList.remove("show");void modal.offsetWidth;modal.classList.add("show");
+  clearTimeout(toastT);toastT=setTimeout(()=>modal.classList.remove("show"),3600);
+}
+modal.onclick=()=>{clearTimeout(toastT);modal.classList.remove("show");};
+const COLORS=["#f4623a","#ffb347","#ffd166","#ff8fa3","#7bd389"];
+function celebrate(k){
+  const b=document.querySelector('.day[data-k="'+k+'"]');
+  if(b){
+    b.classList.add("pop");
+    const c=document.createElement("span");c.className="burst";c.setAttribute("aria-hidden","true");
+    c.innerHTML="<u></u>"+Array.from({length:10},(_,i)=>{const a=i/10*Math.PI*2+.3,r=34+(i%3)*10;
+      return '<i style="background:'+COLORS[i%5]+";--dx:"+Math.round(Math.cos(a)*r)+"px;--dy:"+Math.round(Math.sin(a)*r)+'px"></i>';}).join("");
+    b.appendChild(c);setTimeout(()=>{c.remove();b.classList.remove("pop");},900);
+  }
+  const ring=document.querySelector(".ring");ring.classList.remove("pulse");void ring.offsetWidth;ring.classList.add("pulse");
+}
 function countLeft(){
   const now=new Date(),t=new Date(now.getFullYear(),now.getMonth(),now.getDate()+(now.getHours()>=18?1:0));
   let n=0;for(;t<=endWork;t.setDate(t.getDate()+1))if(isWork(t))n++;
@@ -112,10 +155,14 @@ function renderCal(){
       const w=isWork(d);
       b.className="day"+(w?" work":"")+(HOLI[k]?" hol":"")+(done.has(k)?" done":"")+(k===todayK?" today":"");
       b.setAttribute("aria-label","Ngày "+d.getDate()+"/"+(d.getMonth()+1));
+      b.dataset.k=k;
       if(w){b.onclick=()=>{
+        let adding=false;
         if(done.has(k))done.delete(k);
-        else{done.add(k);let j;do{j=Math.floor(Math.random()*MSGS.length)}while(j===lastMsg);lastMsg=j;toast(MSGS[j]);}
+        else{adding=true;done.add(k);}
         localStorage.setItem(KEY,JSON.stringify([...done]));renderCal();progress();
+        if(adding){let j;do{j=Math.floor(Math.random()*MSGS.length)}while(j===lastMsg);lastMsg=j;
+          celebrate(k);showModal(pad(d.getDate())+"/"+pad(d.getMonth()+1),MSGS[j]);}
       };}else b.disabled=true;
       row.appendChild(b);
     });
