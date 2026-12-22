@@ -73,11 +73,45 @@ footer{text-align:center;font-size:12px;color:#6a5a4b;padding-top:4px}
 .sheet .box{background:#fff;border-radius:24px 24px 0 0;padding:24px 22px 30px;max-width:480px;width:100%}
 .sheet h3{margin:0 0 10px}.sheet ol{padding-left:20px;line-height:1.8;color:#4a3b2e}
 .sheet button{margin-top:10px;width:100%;padding:12px;border:0;border-radius:14px;background:#f4623a;color:#fff;font:inherit;font-weight:700;cursor:pointer}
+.hide{display:none!important}
+.top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.who{display:flex;align-items:center;gap:8px;font-size:13px;color:#6a5a4b;min-width:0}
+.who b{color:#2b2118;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100px}
+.link{border:0;background:none;padding:4px;color:#b4461f;font-weight:700;font-size:13px;font-family:inherit;cursor:pointer;text-decoration:underline}
+.login{padding:24px 22px;display:flex;flex-direction:column;gap:12px}
+.login h2{margin:0;font-size:18px}
+.login label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:700;color:#6a5a4b}
+.login input{font-size:16px;font-family:inherit;padding:12px 14px;border:1.5px solid #f3dcc3;border-radius:14px;background:#fffaf3;color:#2b2118}
+.btn{border:0;border-radius:14px;padding:13px;font-size:15px;font-weight:700;font-family:inherit;background:#f4623a;color:#fff;cursor:pointer}
+.btn.blue{background:#3f7fd9}.btn.soft{background:#fde6cf;color:#7a3a14}
+.btn:disabled{opacity:.45;cursor:default}
+.note{font-size:12px;color:#6a5a4b;margin:0;line-height:1.5}
+.err{font-size:13px;color:#b42318;margin:0}
+.leave{padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.leave .t{font-weight:700}
+.leave .s{font-size:12px;color:#6a5a4b;margin-top:4px}
+.step{display:flex;align-items:center;gap:6px}
+.step button{width:40px;height:40px;border:0;border-radius:12px;background:#dfeaff;color:#1f4f9c;font-size:22px;font-weight:700;font-family:inherit;cursor:pointer}
+.step b{min-width:32px;text-align:center;font-size:22px}
+.day.leaveday{background:#3f7fd9;border-color:#3f7fd9;color:#fff}
+.pick .box{display:flex;flex-direction:column;gap:10px}
+.pick h3{margin:0 0 4px}
+.pick .box button{margin:0;width:100%}
+.pick .box .btn.blue{background:#3f7fd9}.pick .box .btn.soft{background:#fde6cf;color:#7a3a14}
 </style>
 </head>
 <body>
 <main>
-  <h1>Đếm ngược nghỉ Tết 2027</h1>
+  <div class="top"><h1>Đếm ngược nghỉ Tết 2027</h1><div class="who hide" id="who"><b id="uName"></b><button class="link" id="logout" type="button">Thoát</button></div></div>
+  <form class="card login hide" id="login">
+    <h2>Vào lịch của bạn</h2>
+    <label>Tên<input id="inName" maxlength="40" autocomplete="username" required></label>
+    <label>Pass<input id="inPass" type="password" autocomplete="current-password" required></label>
+    <p class="err hide" id="err" role="alert"></p>
+    <button class="btn" id="go" type="submit">Vào</button>
+    <p class="note">Trang làm cho vui, bảo mật đơn giản: đừng dùng pass thật (ngân hàng, email). Quên pass thì không lấy lại được.</p>
+  </form>
+  <div id="app" class="hide" style="display:flex;flex-direction:column;gap:16px">
   <section class="card hero">
     <div class="ring" aria-live="polite">
       <svg width="128" height="128" viewBox="0 0 128 128" aria-hidden="true">
@@ -93,26 +127,43 @@ footer{text-align:center;font-size:12px;color:#6a5a4b;padding-top:4px}
       <button class="a2hs" id="a2hs" type="button">Thêm vào màn hình chính</button>
     </div>
   </section>
+  <section class="card leave">
+    <div><div class="t">Ngày phép đang có</div><div class="s" id="leaveInfo"></div></div>
+    <div class="step"><button type="button" id="minus" aria-label="Bớt một ngày phép">−</button><b id="leaveNum">0</b><button type="button" id="plus" aria-label="Thêm một ngày phép">+</button></div>
+  </section>
   <section class="card cal">
     <div id="cal"></div>
-    <div class="legend"><span>Ô trắng: bấm để tick</span><span>Hồng: nghỉ lễ</span><span>Xám: cuối tuần</span></div>
+    <div class="legend"><span>Ô trắng: bấm để chọn</span><span>Cam: đã đi làm</span><span>Xanh: nghỉ phép</span><span>Hồng: nghỉ lễ</span><span>Xám: cuối tuần</span></div>
   </section>
-  <footer>Cập nhật lần cuối: 09:01 22/12/2026</footer>
+  <p class="note" id="sync" aria-live="polite" style="text-align:center"></p>
+  </div>
+  <footer>Cập nhật lần cuối: 13:40 22/12/2026</footer>
 </main>
 <div class="modal" id="modal"><div class="paper"><span class="fw a" aria-hidden="true"></span><span class="fw b" aria-hidden="true"></span><span class="fw c" aria-hidden="true"></span><div class="hd">Chúc mừng!</div><div class="tx" id="mText"></div><div class="dl" id="mDay"></div></div></div>
+<div class="sheet pick" id="pick"><div class="box">
+  <h3 id="pickTitle"></h3>
+  <button type="button" class="btn" id="pWork">Đã đi làm</button>
+  <button type="button" class="btn blue" id="pLeave">Nghỉ phép</button>
+  <button type="button" class="btn soft" id="pClose">Đóng</button>
+</div></div>
 <div class="sheet" id="sheet"><div class="box">
   <h3>Thêm vào màn hình chính</h3>
   <ol id="steps"></ol>
   <button type="button" id="close">Đã hiểu</button>
 </div></div>
 <script>
-const VER="2026-12-21-11"; /* Tăng số này mỗi lần sửa trang để điện thoại tự cập nhật. */
+const VER="2026-12-22-1"; /* Tăng số này mỗi lần sửa trang để điện thoại tự cập nhật. */
 const MSGS=["Giỏi lắm! Thêm một ngày gần Tết rồi","Cố lên, sắp được nghỉ rồi!","Một ngày nữa đã xong, bạn quá đỉnh!","Tết đang gõ cửa rồi nè","Bạn làm tốt lắm, tự thưởng ly trà sữa nhé","Từng ngày một, rồi sẽ tới đích thôi","Hôm nay bạn đã cố gắng hết mình rồi","Mai đào, mai mơ đang đợi bạn","Sắp được ngủ nướng rồi, ráng nha","Giỏi quá, xứng đáng được nghỉ ngơi","Bánh chưng đang chờ bạn đó","Thêm một dấu tick, thêm một bước tới kỳ nghỉ","Hít thở sâu, bạn làm được mà","Tiến độ đẹp quá, cứ thế phát huy","Cố thêm chút nữa thôi, Tết đang rất gần","Lì xì sắp về rồi, giữ vững tinh thần"];
 const HOLI={"2027-01-01":1};
 const KEY="tet2027_done";
 const pad=n=>String(n).padStart(2,"0"),keyOf=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());
 const endWork=new Date(2027,0,29);
-let done=new Set(JSON.parse(localStorage.getItem(KEY)||"[]")),lastMsg=-1,toastT;
+const DB="https://dem-nguoc-tet-default-rtdb.asia-southeast1.firebasedatabase.app";
+const SKEY="tet2027_user",CKEY="tet2027_data_";
+const MSGS_P=["Nghỉ phép vui vẻ nhé!","Xả hơi thôi, bạn xứng đáng","Một ngày ngủ nướng đã được đặt","Tết đến sớm với bạn rồi đó"];
+let uid=null,data={name:"",leave:0,days:{}},pending={},sending=false,lastMsg=-1,toastT,pickK=null;
+const $=id=>document.getElementById(id);
+const used=()=>workKeys.filter(k=>data.days[k]==="p").length;
 const isWork=d=>d.getDay()>0&&d.getDay()<6&&!HOLI[keyOf(d)]&&d<=endWork;
 const days=[];for(let i=0;i<42;i++)days.push(new Date(2026,11,21+i));
 const workKeys=days.filter(isWork).map(keyOf);
@@ -138,13 +189,13 @@ function celebrate(k){
 }
 function countLeft(){
   /* Số ngày còn lại = số ngày làm việc chưa tick. Tick một ngày thì giảm 1. */
-  const n=workKeys.filter(k=>!done.has(k)).length,el=document.getElementById("days");
+  const n=workKeys.filter(k=>!data.days[k]).length,el=document.getElementById("days");
   if(el.textContent!==String(n)){
     el.textContent=n;el.classList.remove("bump");void el.offsetWidth;el.classList.add("bump");
   }
 }
 function progress(){
-  const got=workKeys.filter(k=>done.has(k)).length,total=workKeys.length,C=2*Math.PI*52;
+  const got=workKeys.filter(k=>data.days[k]).length,total=workKeys.length,C=2*Math.PI*52;
   document.getElementById("progText").textContent=got+"/"+total;
   document.getElementById("progPct").textContent=Math.round(got/total*100)+"%";
   countLeft();
@@ -170,17 +221,10 @@ function renderCal(){
         if(!d){row.appendChild(document.createElement("div"));return;}
         const k=keyOf(d),b=document.createElement("button");b.type="button";b.textContent=d.getDate();
         const w=isWork(d);
-        b.className="day"+(w?" work":"")+(HOLI[k]?" hol":"")+(done.has(k)?" done":"")+(k===todayK?" today":"");
+        b.className="day"+(w?" work":"")+(HOLI[k]?" hol":"")+(data.days[k]==="w"?" done":"")+(data.days[k]==="p"?" leaveday":"")+(k===todayK?" today":"");
         b.setAttribute("aria-label","Ngày "+d.getDate()+"/"+(d.getMonth()+1));
         b.dataset.k=k;
-        if(w){b.onclick=()=>{
-          let adding=false;
-          if(done.has(k))done.delete(k);
-          else{adding=true;done.add(k);}
-          localStorage.setItem(KEY,JSON.stringify([...done]));renderCal();progress();
-          if(adding){let j;do{j=Math.floor(Math.random()*MSGS.length)}while(j===lastMsg);lastMsg=j;
-            celebrate(k);showModal(pad(d.getDate())+"/"+pad(d.getMonth()+1),MSGS[j]);}
-        };}else b.disabled=true;
+        if(w){b.onclick=()=>tapDay(k,d);}else b.disabled=true;
         row.appendChild(b);
       });
       sec.appendChild(row);
@@ -188,7 +232,129 @@ function renderCal(){
     box.appendChild(sec);
   });
 }
-renderCal();progress();
+function render(){
+  renderCal();progress();
+  const u=used(),total=data.leave||0;
+  $("leaveNum").textContent=total;
+  $("leaveInfo").textContent="Đã chọn "+u+" · còn "+Math.max(total-u,0)+" ngày phép";
+  $("uName").textContent=data.name;
+}
+
+/* Lưu: ghi vào máy trước, rồi gửi lên Firebase. Mất mạng thì giữ lại để gửi sau. */
+function cache(){localStorage.setItem(CKEY+uid,JSON.stringify({data,pending}));}
+function apply(patch){
+  for(const p in patch){
+    if(p.startsWith("days/")){const k=p.slice(5);if(patch[p])data.days[k]=patch[p];else delete data.days[k];}
+    else data[p]=patch[p];
+  }
+}
+function save(patch){apply(patch);Object.assign(pending,patch);cache();render();flush();}
+async function api(key,method,body){
+  const r=await fetch(DB+"/users/"+key+".json",{method,cache:"no-store",body:body&&JSON.stringify(body)});
+  if(!r.ok)throw new Error(r.status);
+  return r.json();
+}
+async function flush(){
+  if(sending||!uid||!Object.keys(pending).length)return;
+  sending=true;const id=uid,batch=Object.assign({},pending);
+  $("sync").textContent="Đang lưu…";
+  let ok=false;
+  try{
+    await api(id,"PATCH",batch);ok=true;
+    if(id===uid){for(const p in batch)if(pending[p]===batch[p])delete pending[p];cache();$("sync").textContent="Đã lưu";}
+  }catch(e){$("sync").textContent="Chưa lưu được lên mạng, sẽ thử lại";}
+  sending=false;
+  if(ok)flush();
+}
+async function pull(){
+  if(!uid)return;
+  await flush();
+  const id=uid;
+  try{
+    const r=await api(id,"GET");
+    if(id!==uid||!r)return;
+    data={name:r.name,leave:r.leave||0,days:r.days||{}};apply(pending);cache();render();
+  }catch(e){}
+}
+
+function show(logged){
+  $("login").classList.toggle("hide",logged);
+  $("app").classList.toggle("hide",!logged);
+  $("who").classList.toggle("hide",!logged);
+}
+function open(key,remote){
+  uid=key;pending={};sending=false;
+  const c=JSON.parse(localStorage.getItem(CKEY+key)||"null");
+  if(c){data=c.data;pending=c.pending||{};}
+  if(remote){data={name:remote.name,leave:remote.leave||0,days:remote.days||{}};apply(pending);}
+  localStorage.setItem(SKEY,key);
+  /* Các ngày đã tick trước khi có tài khoản: chuyển vào tài khoản đầu tiên đăng nhập. */
+  const old=JSON.parse(localStorage.getItem(KEY)||"[]"),move={};
+  old.forEach(k=>{if(workKeys.includes(k)&&!data.days[k])move["days/"+k]="w";});
+  localStorage.removeItem(KEY);
+  show(true);$("sync").textContent="";
+  save(move);
+}
+async function keyFor(name,pass){
+  const buf=await crypto.subtle.digest("SHA-256",new TextEncoder().encode(name.toLowerCase()+"\n"+pass));
+  return Array.from(new Uint8Array(buf),x=>x.toString(16).padStart(2,"0")).join("");
+}
+let createKey=null;
+function loginMsg(t){$("err").textContent=t;$("err").classList.toggle("hide",!t);}
+$("login").oninput=()=>{createKey=null;$("go").textContent="Vào";loginMsg("");};
+$("login").onsubmit=async e=>{
+  e.preventDefault();
+  const name=$("inName").value.trim().normalize("NFC"),pass=$("inPass").value;
+  if(!name||!pass)return;
+  $("go").disabled=true;
+  try{
+    const key=await keyFor(name,pass);
+    let remote=await api(key,"GET");
+    if(!remote&&createKey!==key){
+      createKey=key;$("go").textContent="Tạo tài khoản mới";
+      loginMsg("Chưa có tài khoản với tên và pass này. Nếu gõ đúng rồi thì bấm lần nữa để tạo mới.");
+    }else{
+      if(!remote){remote={name,leave:0};await api(key,"PUT",remote);}
+      $("inPass").value="";createKey=null;$("go").textContent="Vào";loginMsg("");
+      open(key,remote);
+    }
+  }catch(err){loginMsg("Không kết nối được. Kiểm tra mạng rồi thử lại.");}
+  $("go").disabled=false;
+};
+$("logout").onclick=()=>{uid=null;pending={};data={name:"",leave:0,days:{}};localStorage.removeItem(SKEY);show(false);};
+
+/* Chọn ngày */
+const pick=$("pick");
+function closePick(){pick.classList.remove("show");}
+function tapDay(k,d){
+  if(data.days[k]){save({["days/"+k]:null});return;}
+  pickK={k,day:pad(d.getDate())+"/"+pad(d.getMonth()+1)};
+  const left=Math.max((data.leave||0)-used(),0);
+  $("pickTitle").textContent=["CN","Thứ 2","Thứ 3","Thứ 4","Thứ 5","Thứ 6","Thứ 7"][d.getDay()]+", "+pickK.day;
+  $("pLeave").disabled=!left;
+  $("pLeave").textContent=left?"Nghỉ phép (còn "+left+")":"Nghỉ phép (đã hết phép)";
+  pick.classList.add("show");
+}
+function choose(type){
+  const {k,day}=pickK;closePick();
+  save({["days/"+k]:type});
+  const list=type==="p"?MSGS_P:MSGS;
+  let j;do{j=Math.floor(Math.random()*list.length)}while(j===lastMsg);lastMsg=j;
+  celebrate(k);showModal(day,list[j]);
+}
+$("pWork").onclick=()=>choose("w");
+$("pLeave").onclick=()=>choose("p");
+$("pClose").onclick=closePick;
+pick.onclick=e=>{if(e.target===pick)closePick();};
+$("plus").onclick=()=>{const n=data.leave||0;if(n<workKeys.length)save({leave:n+1});};
+$("minus").onclick=()=>{const n=data.leave||0;if(n>used())save({leave:n-1});};
+
+addEventListener("online",pull);
+document.addEventListener("visibilitychange",()=>{if(!document.hidden)pull();});
+(function start(){
+  const key=localStorage.getItem(SKEY);
+  if(key&&localStorage.getItem(CKEY+key)){open(key);pull();}else show(false);
+})();
 
 /* Tự cập nhật: mỗi khi mở/quay lại app, hỏi server bản mới nhất; khác VER thì tải lại. */
 async function checkUpdate(){
